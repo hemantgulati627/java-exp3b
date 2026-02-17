@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Form Validation</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+        }
+        .container {
+            width: 350px;
+            margin: 50px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0px 0px 10px gray;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+        .error {
+            color: red;
+            font-size: 14px;
+        }
+        .success {
+            color: green;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: blue;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: darkblue;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Registration Form</h2>
+
+    <form onsubmit="return validateForm()">
+        <label>Username:</label>
+        <input type="text" id="username">
+        <div id="userError" class="error"></div>
+
+        <label>Email:</label>
+        <input type="text" id="email">
+        <div id="emailError" class="error"></div>
+
+        <label>Password:</label>
+        <input type="password" id="password">
+        <div id="passError" class="error"></div>
+
+        <button type="submit">Submit</button>
+        <div id="successMsg" class="success"></div>
+    </form>
+</div>
+
+<script>
+function validateForm() {
+    let username = document.getElementById("username").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value.trim();
+
+    let userError = document.getElementById("userError");
+    let emailError = document.getElementById("emailError");
+    let passError = document.getElementById("passError");
+    let successMsg = document.getElementById("successMsg");
+
+    userError.innerHTML = "";
+    emailError.innerHTML = "";
+    passError.innerHTML = "";
+    successMsg.innerHTML = "";
+
+    let valid = true;
+
+    // Username validation
+    if (username.length < 5) {
+        userError.innerHTML = "Username must be at least 5 characters.";
+        valid = false;
+    }
+
+    // Email validation
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if (!email.match(emailPattern)) {
+        emailError.innerHTML = "Enter a valid email address.";
+        valid = false;
+    }
+
+    // Password validation
+    if (password.length < 6) {
+        passError.innerHTML = "Password must be at least 6 characters.";
+        valid = false;
+    }
+
+    if (valid) {
+        successMsg.innerHTML = "Form submitted successfully!";
+    }
+
+    return valid;
+}
+</script>
+
+</body>
+</html>
